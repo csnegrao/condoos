@@ -30,6 +30,7 @@ class User extends Authenticatable
     public function condo(): BelongsTo { return $this->belongsTo(Condo::class); }
     public function unit(): BelongsTo  { return $this->belongsTo(Unit::class); }
 
+    public function isSuperAdmin(): bool { return $this->role === 'super_admin'; }
     public function isAdmin(): bool    { return in_array($this->role, ['admin', 'manager']); }
     public function isManager(): bool  { return in_array($this->role, ['admin', 'manager']); }
     public function isSyndic(): bool   { return $this->role === 'admin'; }

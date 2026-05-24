@@ -15,9 +15,32 @@ use App\Http\Controllers\App\AnnouncementsController;
 use App\Http\Controllers\App\OccurrencesController;
 use App\Http\Controllers\App\VisitorsController;
 use App\Http\Controllers\App\SettingsController;
+use App\Http\Controllers\App\AssembliesController;
+use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\CondosController as AdminCondosController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => view('welcome'));
+
+// ── Super Admin ────────────────────────────────────────────────────────────
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login',  [AdminLoginController::class, 'show'])->name('login');
+        Route::post('/login', [AdminLoginController::class, 'login'])->name('login.post');
+    });
+    Route::post('/logout', [AdminLoginController::class, 'logout'])->middleware('auth')->name('logout');
+
+    Route::middleware(['auth', 'super_admin'])->group(function () {
+        Route::get('/',                        [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/condos',                  [AdminCondosController::class, 'index'])->name('condos.index');
+        Route::get('/condos/create',           [AdminCondosController::class, 'create'])->name('condos.create');
+        Route::post('/condos',                 [AdminCondosController::class, 'store'])->name('condos.store');
+        Route::get('/condos/{id}',             [AdminCondosController::class, 'show'])->name('condos.show');
+        Route::patch('/condos/{id}/toggle',    [AdminCondosController::class, 'toggle'])->name('condos.toggle');
+        Route::post('/condos/{id}/access',     [AdminCondosController::class, 'access'])->name('condos.access');
+    });
+});
 
 // ── Per-condo routes ───────────────────────────────────────────────────────
 Route::prefix('{slug}')->group(function () {
@@ -136,6 +159,20 @@ Route::prefix('{slug}')->group(function () {
             Route::post('/',             [VisitorsController::class, 'store'])->name('store');
             Route::post('/{id}/checkout',[VisitorsController::class, 'checkout'])->name('checkout');
         });
+        // Assemblies (all can see open/closed; admin/manager manage)
+        Route::prefix('assemblies')->name('assemblies.')->group(function () {
+            Route::get('/',              [AssembliesController::class, 'index'])->name('index');
+            Route::get('/{id}',          [AssembliesController::class, 'show'])->name('show');
+            Route::post('/{id}/vote',    [AssembliesController::class, 'vote'])->name('vote');
+            Route::middleware('condo.role:admin,manager')->group(function () {
+                Route::get('/create',        [AssembliesController::class, 'create'])->name('create');
+                Route::post('/',             [AssembliesController::class, 'store'])->name('store');
+                Route::post('/{id}/open',    [AssembliesController::class, 'open'])->name('open');
+                Route::post('/{id}/close',   [AssembliesController::class, 'close'])->name('close');
+                Route::delete('/{id}',       [AssembliesController::class, 'destroy'])->name('destroy');
+            });
+        });
+
         Route::middleware('condo.role:admin')->group(function () {
             Route::get('/settings',   [SettingsController::class, 'index'])->name('settings.index');
             Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');

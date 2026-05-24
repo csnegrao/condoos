@@ -13,12 +13,16 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->appendToGroup('web', \App\Http\Middleware\ShareCondo::class);
         $middleware->alias([
-            'auth'       => \App\Http\Middleware\Authenticate::class,
-            'condo.role' => \App\Http\Middleware\CheckCondoRole::class,
+            'auth'        => \App\Http\Middleware\Authenticate::class,
+            'condo.role'  => \App\Http\Middleware\CheckCondoRole::class,
+            'super_admin' => \App\Http\Middleware\SuperAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->renderable(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+            if ($request->is('admin*')) {
+                return redirect()->route('admin.login');
+            }
             $slug = $request->route('slug');
             if ($slug) {
                 return redirect()->route('login', $slug);
