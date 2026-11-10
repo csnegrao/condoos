@@ -46,7 +46,7 @@
     </div>
 
     <p class="text-center text-xs text-slate-600 mt-6">
-        <a href="{{ url('/') }}" class="hover:text-slate-400 transition-colors">← Voltar ao site</a>
+        <a href="{{ url('/') }}" class="hover:text-slate-400 transition-colors">← Voltar ao site</a><br>Desenvolvido por <a href="https://sl20.com.br" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SL20 Tecnologia</a> · <a data-sl20-credit href="https://sl20.com.br/#contato" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Contato</a>
     </p>
 </div>
 

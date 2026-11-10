@@ -57,7 +57,7 @@
     </div>
 
     <p class="text-center text-xs text-gray-400 mt-6">
-        CondoOS · Gestão de Condomínios
+        CondoOS · Gestão de Condomínios<br>Desenvolvido por <a href="https://sl20.com.br" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SL20 Tecnologia</a> · <a data-sl20-credit href="https://sl20.com.br/#contato" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Contato</a>
     </p>
 </div>
 

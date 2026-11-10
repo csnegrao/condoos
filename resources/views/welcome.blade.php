@@ -18,8 +18,19 @@
         .pulse-dot { animation: pulse 2.5s ease-in-out infinite; }
         @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
     </style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WHQSCTJW');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body class="bg-white text-gray-900 antialiased">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHQSCTJW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 {{-- NAV --}}
 <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
@@ -61,11 +72,13 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
                 <a href="#demo"
-                   class="px-8 py-4 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition-colors text-center shadow-xl">
+                   class="px-8 py-4 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition-colors text-center shadow-xl"
+                   onclick="(window.dataLayer=window.dataLayer||[]).push({event:'cta_click',product:'CondoOS',cta_type:'acessar_sistema'})">
                     Acessar o sistema
                 </a>
                 <a href="#features"
-                   class="px-8 py-4 rounded-xl border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors text-center">
+                   class="px-8 py-4 rounded-xl border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors text-center"
+                   onclick="(window.dataLayer=window.dataLayer||[]).push({event:'cta_click',product:'CondoOS',cta_type:'funcionalidades'})">
                     Ver funcionalidades →
                 </a>
             </div>
@@ -373,7 +386,7 @@
                        @keydown.enter="if(slug) window.location.href = '/' + slug + '/login'"
                        class="flex-1 py-3 text-sm text-gray-900 placeholder-gray-300 outline-none min-w-0">
             </div>
-            <button @click="if(slug) window.location.href = '/' + slug + '/login'"
+            <button @click="if(slug) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'cta_click',product:'CondoOS',cta_type:'acessar_sistema'}); window.location.href = '/' + slug + '/login' }"
                     class="px-6 py-3 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition-colors whitespace-nowrap shadow-lg shadow-indigo-200">
                 Entrar →
             </button>
@@ -391,7 +404,8 @@
                 Senha: <code class="font-mono bg-gray-100 px-1.5 py-0.5 rounded">condo@2026</code>
             </p>
             <a href="/vilarosa/login"
-               class="mt-3 inline-block text-xs font-semibold text-indigo-600 hover:underline">
+               class="mt-3 inline-block text-xs font-semibold text-indigo-600 hover:underline"
+               onclick="(window.dataLayer=window.dataLayer||[]).push({event:'cta_click',product:'CondoOS',cta_type:'demo'})">
                 Ir para o demo →
             </a>
         </div>
@@ -411,7 +425,7 @@
                 <span class="font-bold text-white text-sm">CondoOS</span>
             </div>
             <p class="text-sm">Gestão de condomínios simplificada · SaaS multi-tenant</p>
-            <p class="text-xs">© {{ date('Y') }} CondoOS · Todos os direitos reservados</p>
+            <p class="text-xs">© {{ date('Y') }} CondoOS · Todos os direitos reservados<br>Desenvolvido por <a href="https://sl20.com.br" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SL20 Tecnologia</a> · <a data-sl20-credit href="https://sl20.com.br/#contato" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Contato</a></p>
         </div>
     </div>
 </footer>

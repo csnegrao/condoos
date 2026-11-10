@@ -47,6 +47,13 @@
                 </svg>
                 Condomínios
             </a>
+            <a href="{{ route('admin.plans.index') }}"
+               class="nav-link {{ request()->routeIs('admin.plans.*') ? 'active' : '' }}">
+                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                </svg>
+                Planos
+            </a>
             <a href="{{ url('/') }}"
                class="nav-link" target="_blank">
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -99,7 +106,8 @@
         {{-- Content --}}
         <main class="flex-1 p-8 overflow-auto">
             @yield('content')
-        </main>
+        <footer class="sl20-credit" style="padding:14px 16px;font-size:12px;opacity:.75;text-align:center">Desenvolvido por <a href="https://sl20.com.br" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SL20 Tecnologia</a> · <a data-sl20-credit href="https://sl20.com.br/#contato" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Contato</a></footer>
+</main>
     </div>
 
 </div>
